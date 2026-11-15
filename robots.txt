@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://obsidianstudiodesigns.github.io/Stofpad-Skuur/sitemap.xml

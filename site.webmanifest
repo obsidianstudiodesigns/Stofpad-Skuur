@@ -1,0 +1,16 @@
+{
+  "name": "Stofpad Skuur",
+  "short_name": "Stofpad Skuur",
+  "description": "Rustieke plaasvenue vir troues en funksies in Pretoria-Oos.",
+  "lang": "af-ZA",
+  "start_url": "/Stofpad-Skuur/",
+  "scope": "/Stofpad-Skuur/",
+  "display": "standalone",
+  "background_color": "#131712",
+  "theme_color": "#131712",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
