@@ -40,7 +40,7 @@
   const messages = {
     viewing: "Hallo Judy, ek wil graag ’n besigtiging by Stofpad Skuur bespreek.",
     hello: "Hallo Judy, ek het ’n vraag oor Stofpad Skuur.",
-    elope: "Hallo Judy, ons stel belang in die elope-troue van R7 000 op 12 Desember 2026. Is daar nog plek?",
+    elope: "Hallo Judy, ons stel belang in die elope-troue van R10 000 op 12 Desember 2026. Is daar nog plek?",
   };
   $$("[data-wa]").forEach((a) => {
     const kind = a.dataset.wa;
