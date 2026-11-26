@@ -6,7 +6,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://obsidianstudiodesigns.github.io/Stofpad-Skuur/"
-LASTMOD = "2026-11-15"
+LASTMOD = "2026-11-26"
 
 
 def head(title, desc, path, robots="index,follow", prefix=""):
@@ -71,7 +71,7 @@ def legal(title, body):
   <section class="legal-hero">
     <div class="wrap" style="max-width:820px">
       <h1 style="font-size:clamp(2.6rem,5vw,4rem)">{title}</h1>
-      <p>Laas bygewerk: 15 November 2026</p>
+      <p>Laas bygewerk: 26 November 2026</p>
     </div>
   </section>
   <section class="legal">
@@ -143,7 +143,7 @@ TERMS = '''      <h2>Oor hierdie bepalings</h2>
       <p>Hierdie bepalings geld vir die gebruik van die Stofpad Skuur-webwerf. Deur die webwerf te gebruik, stem jy daartoe in. Die spesifieke voorwaardes vir ’n bespreking, soos depositos en kansellasies, word in jou skriftelike kwotasie of besprekingsooreenkoms uiteengesit. Waar daar ’n verskil is, geld jou besprekingsooreenkoms.</p>
 
       <h2>Pryse en pakkette</h2>
-      <p>Die pryse en pakkette op hierdie webwerf is vir 2026 en dien as riglyn. Dit is nie ’n bindende aanbod nie en kan sonder kennisgewing verander. ’n Bespreking is eers bevestig wanneer jy ’n skriftelike bevestiging van ons ontvang het en aan die betalingsvereistes in jou kwotasie voldoen het.</p>
+      <p>Die pryse en pakkette op hierdie webwerf is vir 2026 en 2027 en dien as riglyn. Dit is nie ’n bindende aanbod nie en kan sonder kennisgewing verander. ’n Bespreking is eers bevestig wanneer jy ’n skriftelike bevestiging van ons ontvang het en aan die betalingsvereistes in jou kwotasie voldoen het.</p>
       <p>Wat in elke pakket ingesluit is, word in jou kwotasie bevestig. Ekstra dienste of gaste bo die pakket se getal kan addisionele koste meebring.</p>
 
       <h2>Datums en beskikbaarheid</h2>
@@ -241,7 +241,7 @@ write("site.webmanifest", '''{
 }
 ''')
 
-write(".gitignore", "_source/\n__pycache__/\n*.log\n.DS_Store\n.claude/\nassets/img/_sizes.txt\n")
+write(".gitignore", "_source/\n2027 Pricing/\n__pycache__/\n*.log\n.DS_Store\n.claude/\nassets/img/_sizes.txt\n")
 write(".nojekyll", "")
 write("README.md", f'''# Stofpad Skuur
 
@@ -251,8 +251,9 @@ Live: {BASE}
 
 - Statiese HTML, CSS en JavaScript sonder build-stap, aangebied op GitHub Pages.
 - Foto’s kom van die venue se Facebook-blad. `tools/build_assets.py` maak die WebP-beelde, favicons en die deel-beeld (`og-share.jpg`) uit die rou foto’s in `_source/` (nie in git nie).
+- `tools/build_flyer_assets.py` lig die kwashale en rose-hoeke uit Judy se 2027-flyers (`2027 Pricing/`, nie in git nie).
 - `tools/build_pages.py` maak die regsbladsye, 404, robots.txt, sitemap.xml en die manifest.
-- Pakketpryse vir 2026 staan in `assets/js/main.js` (`PRICES`).
+- Pakketpryse vir 2026 en 2027 staan in `assets/js/main.js` (`PRICES`).
 
 Designed by [Obsidian Studio Designs](https://obsidianstudiodesigns.co.za/).
 ''')

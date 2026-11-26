@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/assets/img/og-share.jpg</image:loc></image:image>
@@ -14,6 +14,6 @@
     <image:image><image:loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/assets/img/golden-1062.webp</image:loc></image:image>
     <image:image><image:loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/assets/img/baby-arch-1600.webp</image:loc></image:image>
   </url>
-  <url><loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/privaatheid.html</loc><lastmod>2026-11-15</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/bepalings.html</loc><lastmod>2026-11-15</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/privaatheid.html</loc><lastmod>2026-11-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://obsidianstudiodesigns.github.io/Stofpad-Skuur/bepalings.html</loc><lastmod>2026-11-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

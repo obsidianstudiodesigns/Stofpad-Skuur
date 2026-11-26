@@ -75,17 +75,26 @@
     io.observe(occSection);
   }
 
-  /* ---------- Packages: guest count drives prices ---------- */
+  /* ---------- Packages: year + guest count drive prices (from Judy's flyers) ---------- */
   const PRICES = {
-    20: { silwer: 28600, goud: 32600, platinum: 35700 },
-    30: { silwer: 30400, goud: 34400, platinum: 37500 },
-    40: { silwer: 32900, goud: 36900, platinum: 39700 },
-    50: { silwer: 35400, goud: 39400, platinum: 42200 },
-    60: { silwer: 37900, goud: 40900, platinum: 44700 },
+    2026: {
+      20: { silwer: 28600, goud: 32600, platinum: 35700 },
+      30: { silwer: 30400, goud: 34400, platinum: 37500 },
+      40: { silwer: 32900, goud: 36900, platinum: 39700 },
+      50: { silwer: 35400, goud: 39400, platinum: 42200 },
+      60: { silwer: 37900, goud: 40900, platinum: 44700 },
+    },
+    2027: {
+      20: { silwer: 33800, goud: 37800, platinum: 40900 },
+      30: { silwer: 36400, goud: 40400, platinum: 43500 },
+      40: { silwer: 38900, goud: 42900, platinum: 45700 },
+      50: { silwer: 41400, goud: 45400, platinum: 48200 },
+      60: { silwer: 43900, goud: 46900, platinum: 50700 },
+    },
   };
-  const fmt = (n) => "R" + n.toLocaleString("en-ZA").replace(/,/g, " ").replace(/ /g, " ");
-  const seg = $(".seg");
-  let guests = 60;
+  const fmt = (n) => "R" + n.toLocaleString("en-ZA").replace(/[,  ]/g, " ");
+  const state = { year: 2027, guests: 60 };
+  const segs = $$("[data-seg]");
   const tween = (el, to) => {
     const from = Number(el.dataset.v || to);
     el.dataset.v = to;
@@ -99,45 +108,91 @@
     };
     requestAnimationFrame(step);
   };
-  const movePill = () => {
-    if (!seg) return;
+  const movePill = (seg) => {
     const pill = $(".seg__pill", seg);
     const btn = $('[aria-checked="true"]', seg);
+    if (!pill || !btn || !btn.offsetWidth) return;
     pill.style.width = btn.offsetWidth + "px";
     pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
   };
-  const setGuests = (g, focus) => {
-    guests = g;
+  const moveAllPills = () => segs.forEach(movePill);
+  const render = () => {
+    const { year, guests } = state;
+    const table = PRICES[year][guests];
+    Object.entries(table).forEach(([tier, val]) => {
+      const el = $(`[data-price="${tier}"]`);
+      if (el) tween(el, val);
+    });
+    $$("[data-guest-count]").forEach((el) => { el.textContent = guests; });
+    $$("[data-year-label]").forEach((el) => { el.textContent = year; });
+    const note = $("[data-year-note]");
+    if (note) note.textContent = year === 2026
+      ? "Pryse vir troues in 2026. Pryse kan verander; Judy bevestig alles in jou kwotasie."
+      : "Pryse vir troues in 2027. Pryse kan verander; Judy bevestig alles in jou kwotasie.";
+    $$('[data-wa="tier"]').forEach((a) => {
+      const tier = a.dataset.tier;
+      const price = fmt(table[tier.toLowerCase()]);
+      a.href = waLink(`Hallo Judy, ek stel belang in die ${tier}-troupakket vir ${guests} gaste in ${year} (${price}). Watter datums is nog beskikbaar?`);
+    });
+  };
+  const select = (seg, value, focus) => {
+    const key = seg.dataset.seg === "year" ? "year" : "guests";
+    state[key] = Number(value);
     $$("button", seg).forEach((b) => {
-      const on = Number(b.dataset.guests) === g;
+      const on = Number(b.dataset.value) === state[key];
       b.setAttribute("aria-checked", String(on));
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
     });
-    Object.entries(PRICES[g]).forEach(([tier, val]) => {
-      const el = $(`[data-price="${tier}"]`);
-      if (el) tween(el, val);
-    });
-    $$("[data-guest-count]").forEach((el) => { el.textContent = g; });
-    $$('[data-wa="tier"]').forEach((a) => {
-      const tier = a.dataset.tier;
-      const price = fmt(PRICES[g][tier.toLowerCase()]);
-      a.href = waLink(`Hallo Judy, ek stel belang in die ${tier}-troupakket vir ${g} gaste (${price}). Watter datums is nog beskikbaar?`);
-    });
-    movePill();
+    movePill(seg);
+    render();
   };
-  if (seg) {
-    $$("[data-price]").forEach((el) => { el.dataset.v = PRICES[60][el.dataset.price]; });
-    $$("button", seg).forEach((b) => b.addEventListener("click", () => setGuests(Number(b.dataset.guests))));
-    seg.addEventListener("keydown", (e) => {
-      const keys = Object.keys(PRICES).map(Number);
-      const i = keys.indexOf(guests);
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); setGuests(keys[Math.min(keys.length - 1, i + 1)], true); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); setGuests(keys[Math.max(0, i - 1)], true); }
+  if (segs.length) {
+    $$("[data-price]").forEach((el) => { el.dataset.v = PRICES[state.year][state.guests][el.dataset.price]; });
+    segs.forEach((seg) => {
+      const btns = $$("button", seg);
+      btns.forEach((b) => b.addEventListener("click", () => select(seg, b.dataset.value)));
+      seg.addEventListener("keydown", (e) => {
+        const vals = btns.map((b) => Number(b.dataset.value));
+        const i = vals.indexOf(state[seg.dataset.seg === "year" ? "year" : "guests"]);
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(seg, vals[Math.min(vals.length - 1, i + 1)], true); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(seg, vals[Math.max(0, i - 1)], true); }
+      });
+      const checked = $('[aria-checked="true"]', seg);
+      select(seg, checked ? checked.dataset.value : btns[0].dataset.value);
     });
-    setGuests(60);
-    window.addEventListener("resize", movePill, { passive: true });
-    document.fonts && document.fonts.ready.then(movePill);
+    window.addEventListener("resize", moveAllPills, { passive: true });
+    document.fonts && document.fonts.ready.then(moveAllPills);
+    // pills measure 0 while the section is far off-screen on some engines; re-measure when it arrives
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) moveAllPills(); }, { rootMargin: "200px" });
+      io.observe($("#pakkette"));
+    }
+  }
+
+  /* ---------- Package cards: swipe row on small screens, dots follow ---------- */
+  const row = $(".cards");
+  const dots = $$(".cards__dots button");
+  if (row && dots.length) {
+    const cardEls = $$(".card", row);
+    const go = (i) => {
+      const c = cardEls[i];
+      row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    };
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    let raf = 0;
+    row.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mid = row.scrollLeft + row.clientWidth / 2;
+        let best = 0, bestD = Infinity;
+        cardEls.forEach((c, i) => {
+          const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        dots.forEach((d, i) => d.classList.toggle("is-on", i === best));
+      });
+    }, { passive: true });
   }
 
   /* ---------- Gallery lightbox ---------- */

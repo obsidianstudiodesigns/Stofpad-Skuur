@@ -38,6 +38,7 @@
 
 <link rel="preload" href="assets/fonts/Cormorant-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-wide-1600.webp" imagesrcset="assets/img/hero-wide-760.webp 760w, assets/img/hero-wide-1100.webp 1100w, assets/img/hero-wide-1600.webp 1600w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-tall-900.webp" imagesrcset="assets/img/hero-tall-620.webp 620w, assets/img/hero-tall-900.webp 900w" imagesizes="100vw" media="(max-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -60,7 +61,7 @@
       ],
       "telephone": "+27818871038",
       "email": "stofpadskuur@gmail.com",
-      "priceRange": "R10 000 - R44 700",
+      "priceRange": "R10 000 - R50 700",
       "currenciesAccepted": "ZAR",
       "address": {
         "@type": "PostalAddress",
@@ -75,8 +76,10 @@
       "sameAs": ["https://www.facebook.com/profile.php?id=100073603352756"],
       "makesOffer": [
         { "@type": "Offer", "name": "Elope-troue (tot 10 gaste)", "price": "10000", "priceCurrency": "ZAR" },
-        { "@type": "Offer", "name": "Silwer troupakket (20 gaste)", "price": "28600", "priceCurrency": "ZAR" },
-        { "@type": "Offer", "name": "Platinum troupakket (60 gaste)", "price": "44700", "priceCurrency": "ZAR" }
+        { "@type": "Offer", "name": "Silwer troupakket 2026 (20 gaste)", "price": "28600", "priceCurrency": "ZAR" },
+        { "@type": "Offer", "name": "Platinum troupakket 2026 (60 gaste)", "price": "44700", "priceCurrency": "ZAR" },
+        { "@type": "Offer", "name": "Silwer troupakket 2027 (20 gaste)", "price": "33800", "priceCurrency": "ZAR" },
+        { "@type": "Offer", "name": "Platinum troupakket 2027 (60 gaste)", "price": "50700", "priceCurrency": "ZAR" }
       ]
     },
     {
@@ -291,63 +294,113 @@
     </div>
   </section>
 
-  <!-- Packages: pick a guest count, prices update -->
+  <!-- Packages: styled after Judy's "Wedding Dream" print flyers. Pick a year and guest count, prices update -->
   <section class="packages" id="pakkette" aria-labelledby="pakkette-titel">
     <div class="wrap">
-      <div class="pk__head">
-        <h2 id="pakkette-titel">Troupakkette vir 2026</h2>
-        <p class="lede">Een prys vir die venue, die kos, die versiering en die mense wat jou dag laat werk. Kies jou getal gaste.</p>
-      </div>
+      <div class="invite">
+        <img class="invite__corner invite__corner--tl" src="assets/img/flyer/corner-br.webp" alt="" width="262" height="168" loading="lazy" decoding="async">
+        <img class="invite__corner invite__corner--tr" src="assets/img/flyer/corner-bl.webp" alt="" width="262" height="168" loading="lazy" decoding="async">
+        <img class="invite__corner invite__corner--bl" src="assets/img/flyer/corner-bl.webp" alt="" width="262" height="168" loading="lazy" decoding="async">
+        <img class="invite__corner invite__corner--br" src="assets/img/flyer/corner-br.webp" alt="" width="262" height="168" loading="lazy" decoding="async">
 
-      <div class="guests">
-        <span class="guests__label" id="gaste-label">Aantal gaste</span>
-        <div class="seg" role="radiogroup" aria-labelledby="gaste-label">
-          <span class="seg__pill" aria-hidden="true"></span>
-          <button type="button" role="radio" aria-checked="false" data-guests="20">20</button>
-          <button type="button" role="radio" aria-checked="false" data-guests="30">30</button>
-          <button type="button" role="radio" aria-checked="false" data-guests="40">40</button>
-          <button type="button" role="radio" aria-checked="false" data-guests="50">50</button>
-          <button type="button" role="radio" aria-checked="true" data-guests="60">60</button>
+        <header class="invite__head">
+          <h2 id="pakkette-titel"><span class="invite__script">Troupakkette</span> <span class="invite__year"><span data-year-label>2027</span></span></h2>
+          <p class="invite__sub">Kies die een wat perfek is vir julle liefdesverhaal</p>
+        </header>
+
+        <div class="invite__controls">
+          <div class="ctrl">
+            <span class="ctrl__label" id="jaar-label">Jaar</span>
+            <div class="seg seg--paper" role="radiogroup" aria-labelledby="jaar-label" data-seg="year">
+              <span class="seg__pill" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="false" data-value="2026">2026</button>
+              <button type="button" role="radio" aria-checked="true" data-value="2027">2027</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <span class="ctrl__label" id="gaste-label">Aantal gaste</span>
+            <div class="seg seg--paper" role="radiogroup" aria-labelledby="gaste-label" data-seg="guests">
+              <span class="seg__pill" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="false" data-value="20">20</button>
+              <button type="button" role="radio" aria-checked="false" data-value="30">30</button>
+              <button type="button" role="radio" aria-checked="false" data-value="40">40</button>
+              <button type="button" role="radio" aria-checked="false" data-value="50">50</button>
+              <button type="button" role="radio" aria-checked="true" data-value="60">60</button>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="pk">
-        <aside class="pk__base" aria-labelledby="ingesluit-titel">
-          <h3 id="ingesluit-titel">In elke pakket</h3>
-          <ul>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Huur van die venue</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Basiese versiering en spyseniering</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Buffet-ete</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Pastoor</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>DJ</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Fotograaf</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Die bruid se grimering en hare</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>’n Naked cake</li>
-          </ul>
-        </aside>
+        <div class="cards" aria-live="polite">
+          <article class="card card--silwer" aria-labelledby="t-silwer">
+            <div class="card__photo"><img src="assets/img/cake-naked-700.webp" width="700" height="873" alt="Naked cake met blomme op ’n houtvat" loading="lazy" decoding="async"></div>
+            <h3 class="card__name" id="t-silwer">Silwer</h3>
+            <p class="card__guests"><span data-guest-count>60</span> gaste</p>
+            <ul class="card__list">
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-map-pin"></use></svg></span>Huur van die venue</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-fork-knife"></use></svg></span>Basiese versiering en spyseniering</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bowl-food"></use></svg></span>Buffet</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg></span>Pastoor</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-music-notes"></use></svg></span>DJ</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"></use></svg></span>Fotograaf</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkle"></use></svg></span>Bruid se grimering en hare</li>
+              <li class="is-extra"><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-heart"></use></svg></span>Ma se grimering en hare</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cake"></use></svg></span>Naked cake</li>
+            </ul>
+            <p class="card__price"><span data-price="silwer">R43 900</span></p>
+            <a class="card__btn" data-wa="tier" data-tier="Silwer" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Silwer</a>
+          </article>
 
-        <div class="tiers" aria-live="polite">
-          <article class="tier">
-            <h3 class="tier__name">Silwer</h3>
-            <p class="tier__price"><span data-price="silwer">R37 900</span><small>vir <span data-guest-count>60</span> gaste</small></p>
-            <p class="tier__extra"><strong>Plus vir die bruid se ma</strong>Grimering en hare vir die bruid se ma.</p>
-            <a class="btn btn--ghost" data-wa="tier" data-tier="Silwer" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Silwer</a>
+          <article class="card card--goud" aria-labelledby="t-goud">
+            <div class="card__photo"><img src="assets/img/hall-table-700.webp" width="700" height="933" alt="Lang tafel met groen tafellopers en wit stoele in die skuur" loading="lazy" decoding="async"></div>
+            <h3 class="card__name" id="t-goud">Goud</h3>
+            <p class="card__guests"><span data-guest-count>60</span> gaste</p>
+            <ul class="card__list">
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-map-pin"></use></svg></span>Huur van die venue</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-fork-knife"></use></svg></span>Basiese versiering en spyseniering</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bowl-food"></use></svg></span>Buffet</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg></span>Pastoor</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-music-notes"></use></svg></span>DJ</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"></use></svg></span>Fotograaf</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkle"></use></svg></span>Bruid se grimering en hare</li>
+              <li class="is-extra"><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users-three"></use></svg></span>Haarstilering vir 5 mense (los krulle of half-op) en grimering</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cake"></use></svg></span>Naked cake</li>
+            </ul>
+            <p class="card__price"><span data-price="goud">R46 900</span></p>
+            <a class="card__btn" data-wa="tier" data-tier="Goud" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Goud</a>
           </article>
-          <article class="tier">
-            <h3 class="tier__name">Goud</h3>
-            <p class="tier__price"><span data-price="goud">R40 900</span><small>vir <span data-guest-count>60</span> gaste</small></p>
-            <p class="tier__extra"><strong>Plus vir die bruidsgevolg</strong>Haarstilering (los krulle of half-op) en grimering vir 5 mense.</p>
-            <a class="btn btn--ghost" data-wa="tier" data-tier="Goud" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Goud</a>
-          </article>
-          <article class="tier tier--top">
-            <h3 class="tier__name">Platinum</h3>
-            <p class="tier__price"><span data-price="platinum">R44 700</span><small>vir <span data-guest-count>60</span> gaste</small></p>
-            <p class="tier__extra"><strong>Plus vir die bruidsgevolg</strong>Glansryke opstyle en grimering vir 5 mense.</p>
-            <a class="btn" data-wa="tier" data-tier="Platinum" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Platinum</a>
+
+          <article class="card card--platinum" aria-labelledby="t-platinum">
+            <div class="card__photo"><img src="assets/img/candles-700.webp" width="700" height="875" alt="Tafel gedek met kerse, groen blare en wit borde" loading="lazy" decoding="async"></div>
+            <h3 class="card__name" id="t-platinum">Platinum</h3>
+            <p class="card__guests"><span data-guest-count>60</span> gaste</p>
+            <ul class="card__list">
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-map-pin"></use></svg></span>Huur van die venue</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-fork-knife"></use></svg></span>Basiese versiering en spyseniering</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bowl-food"></use></svg></span>Buffet</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg></span>Pastoor</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-music-notes"></use></svg></span>DJ</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"></use></svg></span>Fotograaf</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkle"></use></svg></span>Bruid se grimering en hare</li>
+              <li class="is-extra"><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users-three"></use></svg></span>Glansryke opstyle vir 5 mense en grimering</li>
+              <li><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cake"></use></svg></span>Naked cake</li>
+            </ul>
+            <p class="card__price"><span data-price="platinum">R50 700</span></p>
+            <a class="card__btn" data-wa="tier" data-tier="Platinum" href="https://wa.me/27818871038" target="_blank" rel="noopener">Vra oor Platinum</a>
           </article>
         </div>
+
+        <div class="cards__dots" role="group" aria-label="Kies pakket">
+          <button type="button" class="is-on" data-dot="0" aria-label="Wys Silwer"></button>
+          <button type="button" data-dot="1" aria-label="Wys Goud"></button>
+          <button type="button" data-dot="2" aria-label="Wys Platinum"></button>
+        </div>
+
+        <footer class="invite__foot">
+          <p class="invite__script invite__script--small">Kontak Judy vir meer besonderhede</p>
+          <a class="invite__phone" href="tel:+27818871038"><span class="ci"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg></span>081 887 1038</a>
+          <p class="invite__note" data-year-note>Pryse vir troues in 2027. Pryse kan verander; Judy bevestig alles in jou kwotasie.</p>
+        </footer>
       </div>
-      <p class="pk__note">Pryse geld vir 2026 en kan verander. Vra vir Judy oor beskikbaarheid en pryse vir 2027.</p>
 
       <article class="elope" aria-labelledby="elope-titel">
         <div class="elope__img">
