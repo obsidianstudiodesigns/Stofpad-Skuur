@@ -5,7 +5,7 @@ Run from the project root:  python -I tools/build_pages.py
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://obsidianstudiodesigns.github.io/Stofpad-Skuur/"
+BASE = "https://stofpadskuur.co.za/"
 LASTMOD = "2026-11-26"
 
 
@@ -34,6 +34,9 @@ def head(title, desc, path, robots="index,follow", prefix=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{p}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{p}favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{p}favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{p}favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{p}icon-192.png">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="manifest" href="{p}site.webmanifest">
 <link rel="preload" href="{p}assets/fonts/Cormorant-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -189,7 +192,7 @@ write("bepalings.html",
            "Die bepalings en voorwaardes vir die Stofpad Skuur-webwerf en vir besprekings by die venue in Pretoria-Oos.",
            "bepalings.html") + legal("Bepalings en voorwaardes", TERMS) + FOOT)
 
-P = "/Stofpad-Skuur/"
+P = "/"
 write("404.html",
       head("Bladsy nie gevind nie | Stofpad Skuur",
            "Hierdie bladsy bestaan nie. Gaan terug na Stofpad Skuur se tuisblad.",
@@ -228,8 +231,8 @@ write("site.webmanifest", '''{
   "short_name": "Stofpad Skuur",
   "description": "Rustieke plaasvenue vir troues en funksies in Pretoria-Oos.",
   "lang": "af-ZA",
-  "start_url": "/Stofpad-Skuur/",
-  "scope": "/Stofpad-Skuur/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#131712",
   "theme_color": "#131712",

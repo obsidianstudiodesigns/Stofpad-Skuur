@@ -2,7 +2,7 @@
 
 Webwerf vir Stofpad Skuur, ’n rustieke plaasvenue vir troues en funksies in Pretoria-Oos.
 
-Live: https://obsidianstudiodesigns.github.io/Stofpad-Skuur/
+Live: https://stofpadskuur.co.za/
 
 - Statiese HTML, CSS en JavaScript sonder build-stap, aangebied op GitHub Pages.
 - Foto’s kom van die venue se Facebook-blad. `tools/build_assets.py` maak die WebP-beelde, favicons en die deel-beeld (`og-share.jpg`) uit die rou foto’s in `_source/` (nie in git nie).

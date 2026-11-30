@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://obsidianstudiodesigns.github.io/Stofpad-Skuur/sitemap.xml
+Sitemap: https://stofpadskuur.co.za/sitemap.xml
